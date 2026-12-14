@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooklyn Heights Academy | Knowledge. Character. Purpose.</title>
+<style>
+:root {
+  --navy:#14283f;
+  --gold:#c7a969;
+  --cream:#f7f4ed;
+  --white:#ffffff;
+  --ink:#263849;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:white;
+  line-height:1.65;
+}
+button,a { -webkit-tap-highlight-color:transparent; }
+button {font:inherit;cursor:pointer}
+a {color:inherit;text-decoration:none}
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:10px 6%;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:12px;
+}
+.toplinks {display:flex;gap:22px;flex-wrap:wrap}
+.brandbar {
+  padding:25px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {display:flex;align-items:center;gap:16px}
+.brand h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(19px,3vw,30px);
+  color:var(--navy);
+  margin:0;
+  line-height:1.2;
+}
+.brand p {
+  color:#8d713c;
+  letter-spacing:5px;
+  font-size:13px;
+  margin:5px 0 0;
+}
+.crest {width:65px;flex-shrink:0}
+.btn {
+  display:inline-block;
+  border:0;
+  background:var(--gold);
+  color:var(--navy);
+  padding:14px 24px;
+  font-weight:bold;
+  border-radius:2px;
+  transition:.2s;
+}
+.btn:hover {background:#dfc78d}
+.btn-dark {background:var(--navy);color:white}
+.btn-dark:hover {background:#294863}
+.btn-outline {
+  background:transparent;
+  border:1px solid white;
+  color:white;
+}
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background:var(--navy);
+  border-bottom:4px solid var(--gold);
+}
+.dropdown {position:relative}
+.dropdown > button {
+  border:0;
+  background:transparent;
+  color:white;
+  padding:17px 19px;
+  font-size:14px;
+  font-weight:bold;
+}
+.dropdown > button:hover,
+.dropdown.open > button {background:#29435b}
+.dropdown-menu {
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  min-width:235px;
+  background:white;
+  color:var(--navy);
+  z-index:100;
+  box-shadow:0 8px 25px #0002;
+  border-top:3px solid var(--gold);
+}
+.dropdown.open .dropdown-menu {display:block}
+.dropdown-menu a {
+  display:block;
+  padding:13px 20px;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+}
+.dropdown-menu a:hover {background:var(--cream)}
+.mobile-menu {display:none}
+.notice {
+  background:var(--cream);
+  padding:13px 6%;
+  text-align:center;
+  font-size:14px;
+}
+.notice a {text-decoration:underline;font-weight:bold}
+.hero {
+  min-height:530px;
+  padding:95px 8%;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(14,33,53,.95),rgba(14,33,53,.35)),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+.hero-content {max-width:750px}
+.eyebrow {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.hero h2 {
+  font-family:Georgia,serif;
+  font-size:clamp(42px,6vw,78px);
+  line-height:1.08;
+  margin:20px 0;
+  font-weight:normal;
+}
+.hero p {font-size:19px;max-width:570px}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:var(--navy);
+  color:white;
+  padding:30px 5%;
+}
+.stat {
+  text-align:center;
+  padding:15px;
+  border-right:1px solid #ffffff30;
+}
+.stat:last-child {border:0}
+.stat strong {
+  display:block;
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:40px;
+}
+.stat span {font-size:13px}
+.section {padding:70px 7%;max-width:1450px;margin:auto}
+.section h2,.page h2 {
+  font-family:Georgia,serif;
+  font-size:clamp(30px,4vw,44px);
+  line-height:1.2;
+  color:var(--navy);
+  margin:12px 0 20px;
+  font-weight:normal;
+}
+.section-intro {max-width:760px;margin-bottom:30px}
+.split {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.split img {
+  width:100%;
+  height:370px;
+  object-fit:cover;
+}
+.goldline {width:65px;height:4px;background:var(--gold);margin:20px 0}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.card {
+  border:1px solid #e1e4e8;
+  background:white;
+  overflow:hidden;
+  box-shadow:0 4px 14px #14283f08;
+}
+.card img {width:100%;height:215px;object-fit:cover;display:block}
+.card-content {padding:24px}
+.card h3 {
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:24px;
+  margin:0 0 10px;
+}
+.readmore {
+  color:var(--navy);
+  font-size:14px;
+  font-weight:bold;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:4px;
+}
+.cream {background:var(--cream)}
+.news-date {
+  color:#826b39;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.cta {
+  background:var(--navy);
+  color:white;
+  padding:65px 7%;
+  text-align:center;
+}
+.cta h2 {
+  font-family:Georgia,serif;
+  font-size:42px;
+  font-weight:normal;
+  margin:0;
+}
+footer {
+  background:#0e2033;
+  color:#e1e5eb;
+  padding:45px 7% 20px;
+}
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
+}
+footer h3 {color:var(--gold)}
+footer a {display:block;margin:8px 0;font-size:14px}
+.disclaimer {
+  border-top:1px solid #ffffff25;
+  padding-top:20px;
+  margin-top:30px;
+  font-size:12px;
+  color:#b9c4d0;
+}
+.page-banner {
+  background:var(--navy);
+  color:white;
+  padding:55px 7%;
+  border-bottom:5px solid var(--gold);
+}
+.page-banner h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(35px,5vw,55px);
+  font-weight:normal;
+  margin:8px 0;
+}
+.breadcrumb {font-size:13px;color:#d2dce7}
+.page {max-width:1200px;margin:auto;padding:45px 6% 70px}
+.page-layout {
+  display:grid;
+  grid-template-columns:235px 1fr;
+  gap:40px;
+}
+.sidebar {
+  background:var(--cream);
+  align-self:start;
+  border-top:4px solid var(--gold);
+}
+.sidebar h3 {padding:15px 18px;margin:0}
+.sidebar a {
+  display:block;
+  padding:12px 18px;
+  border-top:1px solid #ddd;
+  font-size:14px;
+}
+.sidebar a:hover,.sidebar a.active {
+  background:var(--navy);
+  color:white;
+}
+.info {
+  padding:22px;
+  background:var(--cream);
+  border-left:4px solid var(--gold);
+  margin:20px 0;
+}
+details {
+  border:1px solid #ddd;
+  margin:12px 0;
+  padding:15px 20px;
+}
+summary {cursor:pointer;font-weight:bold;color:var(--navy)}
+table {width:100%;border-collapse:collapse}
+th,td {padding:13px;border-bottom:1px solid #ddd;text-align:left}
+th {background:var(--navy);color:white}
+.staff-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.staff-card {border:1px solid #ddd;padding:22px}
+.avatar {
+  width:75px;height:75px;border-radius:50%;
+  background:var(--navy);color:var(--gold);
+  display:grid;place-items:center;
+  font-family:Georgia,serif;font-size:26px;
+}
+label {display:block;font-weight:bold;margin:14px 0 5px}
+input,select,textarea {
+  width:100%;padding:12px;border:1px solid #bbc3cc;
+  border-radius:3px;font:inherit;background:white;
+}
+textarea {min-height:110px}
+@media(max-width:800px) {
+  .brandbar {padding:18px 5%}
+  .brandbar > .btn {display:none}
+  .mobile-menu {
+    display:block;width:100%;border:0;
+    background:var(--navy);color:white;padding:14px;
+  }
+  nav {display:none;flex-direction:column}
+  nav.visible {display:flex}
+  .dropdown > button {width:100%;text-align:left}
+  .dropdown-menu {position:static;box-shadow:none}
+  .hero {min-height:470px;padding:65px 6%}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .split,.cards,.page-layout,.footer-grid {grid-template-columns:1fr}
+  .staff-grid {grid-template-columns:1fr}
+  .section {padding:45px 6%}
+  .sidebar {display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Brooklyn, New York | Grades 9–12</span>
+  <div class="toplinks">
+    <a href="#family-resources">Families</a>
+    <a href="#portals">School Portals</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+</div>
+
+<header class="brandbar">
+  <a class="brand" href="#home">
+    <svg class="crest" viewBox="0 0 80 95">
+      <path d="M4 4H76V50Q76 72 40 91Q4 72 4 50Z"
+        fill="#14283f" stroke="#c7a969" stroke-width="4"/>
+      <path d="M18 25L28 15L40 24L52 15L62 25L57 45L40 60L23 45Z"
+        fill="#c7a969"/>
+      <text x="40" y="40" text-anchor="middle"
+        font-size="17" font-weight="bold" fill="#14283f">BHA</text>
+      <text x="40" y="72" text-anchor="middle"
+        font-size="8" fill="#c7a969">LIONS</text>
+    </svg>
+    <div>
+      <h1>BROOKLYN HEIGHTS</h1>
+      <p>ACADEMY</p>
+    </div>
+  </a>
+  <a class="btn" href="#admissions">Explore Admissions</a>
+</header>
+
+<button class="mobile-menu" onclick="toggleMobile()">
+  ☰ Explore BHA
+</button>
+
+<nav id="navigation"></nav>
+<main id="main"></main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Brooklyn Heights Academy</h3>
+      <p>Knowledge. Character. Purpose.</p>
+      <p>Brooklyn, New York<br>
+      Public Charter High School<br>Grades 9–12</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#admissions">Admissions</a>
+      <a href="#calendar">School Calendar</a>
+      <a href="#family-resources">Family Resources</a>
+      <a href="#portals">School Portals</a>
+    </div>
+    <div>
+      <h3>Discover BHA</h3>
+      <a href="#mission">Our Mission</a>
+      <a href="#faculty">Our Faculty</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="disclaimer">
+    © 2027 Brooklyn Heights Academy.
+    This is a fictional school created for an educational
+    role-playing simulation. It is not an operating charter
+    school and does not accept real student applications.
+    Reference photography is illustrative.
+  </div>
+</footer>
+
+<script>
+
+const facultyPortal = "../brooklyn-heights-academy/";
+
+const menus = {
+  "About BHA":[
+    ["Our Mission & Values","mission"],
+    ["Principal's Welcome","principal"],
+    ["School Leadership","leadership"],
+    ["Faculty Directory","faculty"],
+    ["Our Campus","campus"]
+  ],
+  "Academics":[
+    ["Academic Overview","academics"],
+    ["English Language Arts","english"],
+    ["Mathematics & Science","stem"],
+    ["Humanities","humanities"],
+    ["Arts & Electives","arts"],
+    ["College Readiness","college"],
+    ["Graduation Requirements","graduation"]
+  ],
+  "Admissions":[
+    ["Admissions Overview","admissions"],
+    ["How to Apply","apply"],
+    ["Enrollment Lottery","lottery"],
+    ["Open House","open-house"],
+    ["Frequently Asked Questions","faq"]
+  ],
+  "Student Life":[
+    ["The Student Experience","student-life"],
+    ["Clubs & Activities","clubs"],
+    ["Athletics","athletics"],
+    ["Student Support","support"]
+  ],
+  "Families":[
+    ["Family Resources","family-resources"],
+    ["School Calendar","calendar"],
+    ["Uniform Policy","uniform"],
+    ["Student Handbook","handbook"],
+    ["School Portals","portals"]
+  ],
+  "News & Events":[
+    ["School News","news"],
+    ["Upcoming Events","events"]
+  ],
+  "Contact":[
+    ["Contact BHA","contact"],
+    ["Careers at BHA","careers"]
+  ]
+};
+
+const photos = {
+  campus:"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80",
+  academics:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80",
+  life:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+  college:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80"
+};
+
+document.getElementById("navigation").innerHTML =
+  Object.entries(menus).map(([name,links],i)=>`
+    <div class="dropdown">
+      <button aria-expanded="false" onclick="toggleDropdown(${i})">
+        ${name} ▾
+      </button>
+      <div class="dropdown-menu">
+        ${links.map(([label,id])=>
+          `<a href="#${id}">${label}</a>`
+        ).join("")}
+      </div>
+    </div>
+  `).join("");
+
+function toggleDropdown(index){
+  document.querySelectorAll(".dropdown").forEach((d,i)=>{
+    const open=i===index&&!d.classList.contains("open");
+    d.classList.toggle("open",open);
+    d.querySelector("button").setAttribute("aria-expanded",open);
+  });
+}
+
+function closeMenus(){
+  document.querySelectorAll(".dropdown").forEach(d=>{
+    d.classList.remove("open");
+    d.querySelector("button").setAttribute("aria-expanded","false");
+  });
+}
+
+function toggleMobile(){
+  document.getElementById("navigation").classList.toggle("visible");
+}
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".dropdown"))closeMenus();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeMenus();
+});
+
+function card(title,description,image,link){
+  return `<article class="card">
+    <img src="${image}" alt="Illustrative school photography" loading="lazy">
+    <div class="card-content">
+      <h3>${title}</h3>
+      <p>${description}</p>
+      <a class="readmore" href="#${link}">Learn more →</a>
+    </div>
+  </article>`;
+}
+
+function home(){
+  return `
+  <div class="notice">
+    Welcome to the 2027–2028 academic year!
+    <a href="#news">Read our latest school announcements →</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Knowledge. Character. Purpose.</div>
+      <h2>Where potential meets possibility.</h2>
+      <p>Empowering Brooklyn's next generation of thinkers,
+      leaders and changemakers through exceptional education.</p>
+      <div class="actions">
+        <a class="btn" href="#admissions">Discover Admissions →</a>
+        <a class="btn btn-outline" href="#mission">Get to Know BHA</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong>864</strong><span>Students</span></div>
+    <div class="stat"><strong>9–12</strong><span>Grade Levels</span></div>
+    <div class="stat"><strong>NYC</strong><span>Public Charter School</span></div>
+    <div class="stat"><strong>One</strong><span>School Community</span></div>
+  </div>
+
+  <section class="section split">
+    <img src="${photos.campus}" alt="Illustrative academic campus">
+    <div>
+      <div class="eyebrow">Welcome to Brooklyn Heights Academy</div>
+      <h2>More than a school.<br>A place to become.</h2>
+      <div class="goldline"></div>
+      <p>At Brooklyn Heights Academy, we believe every student
+      deserves an education that challenges their thinking,
+      celebrates their individuality and prepares them for life
+      beyond the classroom.</p>
+      <p>Our college-preparatory program combines rigorous academics,
+      creativity, meaningful relationships and student leadership.</p>
+      <a class="btn btn-dark" href="#principal">
+        Meet Our Principal →
+      </a>
+    </div>
+  </section>
+
+  <div class="cream">
+    <section class="section">
+      <div class="eyebrow">Discover your potential</div>
+      <h2>The BHA Experience</h2>
+      <div class="cards">
+        ${card("Academic Excellence",
+          "A challenging curriculum that develops confident readers, critical thinkers and independent learners.",
+          photos.academics,"academics")}
+        ${card("Student Life",
+          "Discover your interests, build friendships and find your place in our school community.",
+          photos.life,"student-life")}
+        ${card("College & Beyond",
+          "Personalized guidance as students prepare for college, careers and their future.",
+          photos.college,"college")}
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="eyebrow">Around our community</div>
+    <h2>Latest News & Announcements</h2>
+    <div class="cards">
+      <article class="card"><div class="card-content">
+        <span class="news-date">September 2027</span>
+        <h3>Welcome Back, Lions!</h3>
+        <p>Brooklyn Heights Academy welcomes students and families
+        to a new academic year.</p>
+        <a class="readmore" href="#news">Read announcement →</a>
+      </div></article>
+      <article class="card"><div class="card-content">
+        <span class="news-date">Freshman Academy</span>
+        <h3>A New Beginning</h3>
+        <p>Our ninth-grade students begin their high school journey
+        with orientation, advisory and community-building activities.</p>
+        <a class="readmore" href="#academics">Explore academics →</a>
+      </div></article>
+      <article class="card"><div class="card-content">
+        <span class="news-date">Admissions</span>
+        <h3>Meet Brooklyn Heights Academy</h3>
+        <p>Learn about our school community and upcoming simulated
+        admissions events.</p>
+        <a class="readmore" href="#open-house">Learn more →</a>
+      </div></article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="eyebrow">Your future starts here</div>
+    <h2>Become a Brooklyn Heights Lion.</h2>
+    <p>Discover a school where your voice, your goals and your future matter.</p>
+    <a class="btn" href="#admissions">Explore Admissions</a>
+  </section>`;
+}
+
+function staff(name,role,description){
+  const initials=name.replace(/^(Dr|Mr|Mrs|Ms)\.\s/,"")
+    .split(" ").map(n=>n[0]).join("");
+  return `<div class="staff-card">
+    <div class="avatar">${initials}</div>
+    <h3>${name}</h3>
+    <strong>${role}</strong>
+    <p>${description}</p>
+  </div>`;
+}
+
+const pages = {
+
+"mission": ["Our Mission & Values",`
+  <h2>Knowledge. Character. Purpose.</h2>
+  <p>Brooklyn Heights Academy prepares students for college,
+  meaningful careers and responsible citizenship through
+  rigorous instruction and a supportive school community.</p>
+  <h3>Knowledge</h3>
+  <p>We encourage curiosity, critical thinking and a lifelong
+  commitment to learning.</p>
+  <h3>Character</h3>
+  <p>We value integrity, empathy, accountability and respect.</p>
+  <h3>Purpose</h3>
+  <p>We help students identify their strengths and pursue
+  meaningful goals with confidence.</p>`],
+
+"principal": ["Principal's Welcome",`
+  <div class="avatar">CB</div>
+  <h2>A message from Dr. Camille Bennett</h2>
+  <p>Dear Brooklyn Heights Academy Community,</p>
+  <p>Welcome to BHA. It is my privilege to lead a school community
+  where academic excellence and personal growth go hand in hand.</p>
+  <p>Our students arrive with different experiences, interests and
+  aspirations. Our responsibility is to provide the opportunities,
+  guidance and encouragement they need to reach their potential.</p>
+  <p>We believe that strong relationships between educators,
+  students and families are essential to a successful education.
+  Together, we are building a community grounded in knowledge,
+  character and purpose.</p>
+  <p>With pride and gratitude,</p>
+  <h3>Dr. Camille Bennett</h3>
+  <p>Principal, Brooklyn Heights Academy</p>`],
+
+"leadership": ["School Leadership",`
+  <h2>Meet Our Leadership Team</h2>
+  <div class="staff-grid">
+  ${staff("Dr. Camille Bennett","Principal","School leadership and strategic vision.")}
+  ${staff("Mr. Adrian Morales","Assistant Principal","Instructional leadership and daily school operations.")}
+  ${staff("Mrs. Vanessa Clarke","Director of Academics","Curriculum, instructional development and academic achievement.")}
+  ${staff("Mr. Terrence Brooks","Director of School Culture","School climate, community and student development.")}
+  ${staff("Mrs. Michelle Foster","Director of Operations","School operations and administrative services.")}
+  ${staff("Mr. Marcus Reed","Dean, Grades 9–10","Freshman and sophomore student support.")}
+  ${staff("Ms. Danielle Price","Dean, Grades 11–12","Junior and senior student support.")}
+  </div>`],
+
+"faculty": ["Faculty Directory",`
+  <h2>English Language Arts Department</h2>
+  <div class="staff-grid">
+  ${staff("Ms. Simone Ellis","Department Chair & AP Literature","English department leadership and advanced literature instruction.")}
+  ${staff("Ms. Rivers","English 9 — Room 214","English literature, creative writing and freshman literacy development.")}
+  ${staff("Mr. Julian Carter","English 10","Literary analysis and composition.")}
+  ${staff("Mrs. Natalie Washington","English 11","American literature and Regents preparation.")}
+  ${staff("Ms. Victoria Chen","English 12 & Journalism","Senior English and journalism.")}
+  ${staff("Mr. Anthony Delgado","Reading Intervention","Individualized literacy support.")}
+  </div>
+  <h2>Student Services & Humanities</h2>
+  <div class="staff-grid">
+  ${staff("Mr. Isaiah Mitchell","History Teacher","Humanities and historical inquiry.")}
+  ${staff("Ms. Gabriella Santos","Freshman Counselor","Ninth-grade academic and personal support.")}
+  ${staff("Mr. David Coleman","Upper Grade Counselor","Academic planning and college readiness.")}
+  ${staff("Ms. Renee Wallace","School Social Worker","Student and family support.")}
+  ${staff("Dr. Lauren Hayes","School Psychologist","Psychological and educational services.")}
+  ${staff("Mrs. Alicia Grant","Special Education Coordinator","Individualized educational services.")}
+  ${staff("Ms. Kaylee Thompson","Special Education Co-Teacher","Collaborative instruction and learning support.")}
+  ${staff("Ms. Patricia Green","School Nurse","Student health services.")}
+  ${staff("Mrs. Monica James","Family Engagement Coordinator","Family communication and community engagement.")}
+  </div>`],
+
+"campus": ["Our Campus",`
+  <h2>Explore Brooklyn Heights Academy</h2>
+  <p>Our renovated four-story Brooklyn school building provides
+  dedicated spaces for academics, creativity and community.</p>
+  ${[
+    ["Fourth Floor","Senior classrooms, AP courses, arts, music and college counseling."],
+    ["Third Floor","Science laboratories, mathematics classrooms, junior classrooms and computer lab."],
+    ["Second Floor","Freshman Academy, humanities classrooms, English Room 214, dean and freshman counseling."],
+    ["First Floor","Main entrance, security, administrative offices, nurse, cafeteria and library."],
+    ["Lower Level","Gymnasium, locker rooms, auditorium and club meeting spaces."]
+  ].map(([floor,description])=>
+    `<details><summary>${floor}</summary><p>${description}</p></details>`
+  ).join("")}
+  <div class="info">Official fictional campus photographs and
+  virtual tour will be added in a future update.</div>`],
+
+"academics": ["Academic Overview",`
+  <h2>A rigorous and meaningful education</h2>
+  <p>Our academic program supports students from their freshman
+  transition through senior-year college preparation.</p>
+  <div class="cards">
+  ${card("English Language Arts","Literature, writing and critical thinking.",photos.academics,"english")}
+  ${card("STEM","Mathematics, scientific inquiry and technology.",photos.academics,"stem")}
+  ${card("College Readiness","Planning for the next chapter.",photos.college,"college")}
+  </div>`],
+
+"english": ["English Language Arts",`
+  <h2>Read. Write. Think.</h2>
+  <p>Our English department develops reading comprehension,
+  textual analysis, academic writing and creative expression.</p>
+  <h3>English 9: Literature & Creative Writing</h3>
+  <p>Instructor: Ms. Rivers | Room 214</p>
+  <table>
+    <tr><th>Unit</th><th>Core Reading</th></tr>
+    <tr><td>Who Am I?</td><td>The House on Mango Street</td></tr>
+    <tr><td>More Than a Label</td><td>The Outsiders</td></tr>
+    <tr><td>The Weight of Our Choices</td><td>Long Way Down</td></tr>
+    <tr><td>Guilty Until Proven Innocent?</td><td>Monster</td></tr>
+    <tr><td>Conflict & Relationships</td><td>Romeo and Juliet</td></tr>
+    <tr><td>Finding Your Voice</td><td>The Hate U Give</td></tr>
+    <tr><td>Original Fiction</td><td>Student writing portfolio</td></tr>
+  </table>
+  <h3>Department Leadership</h3>
+  <p>Ms. Simone Ellis, English Department Chair.</p>`],
+
+"stem": ["Mathematics & Science",`
+  <h2>Explore. Investigate. Discover.</h2>
+  <p>Students develop mathematical reasoning, scientific literacy
+  and problem-solving skills through classroom instruction,
+  laboratory activities and collaborative projects.</p>
+  <div class="info">Detailed course offerings will be established
+  as our fictional academic program develops.</div>`],
+
+"humanities": ["Humanities",`
+  <h2>Understanding our world</h2>
+  <p>Our humanities program encourages historical inquiry,
+  civic understanding, research and thoughtful discussion.</p>
+  <p>Students examine multiple perspectives and learn to support
+  conclusions with evidence.</p>`],
+
+"arts": ["Arts & Electives",`
+  <h2>Creativity belongs in education</h2>
+  <p>Students explore visual arts, music, creative expression
+  and other interests through elective opportunities.</p>
+  <p>Individual course offerings will be announced as the
+  simulated academic year progresses.</p>`],
+
+"college": ["College Readiness",`
+  <h2>Preparing for life beyond BHA</h2>
+  <p>Our counseling team supports academic planning, college
+  exploration, career awareness and postsecondary goals.</p>
+  <h3>Freshman Academy</h3>
+  <p>Develop strong academic habits and explore interests.</p>
+  <h3>Sophomore & Junior Years</h3>
+  <p>Build academic readiness and investigate future opportunities.</p>
+  <h3>Senior Year</h3>
+  <p>Receive individualized guidance with applications and
+  transition planning.</p>`],
+
+"graduation": ["Graduation Requirements",`
+  <h2>Pathways to graduation</h2>
+  <p>BHA's fictional academic program is modeled on a New York
+  State high school education.</p>
+  <div class="info">Specific credit, examination and diploma
+  requirements have not yet been finalized for this simulation.
+  Students should work with their assigned counselor.</div>`],
+
+"admissions": ["Admissions Overview",`
+  <h2>Your journey begins here</h2>
+  <p>Brooklyn Heights Academy is designed as a tuition-free,
+  public charter high school serving grades 9–12.</p>
+  <p>Our simulated admissions process allows prospective
+  fictional families to learn about the school, explore
+  enrollment opportunities and attend open houses.</p>
+  <div class="actions">
+    <a class="btn btn-dark" href="#apply">How to Apply</a>
+    <a class="btn" href="#open-house">Explore Open Houses</a>
+  </div>
+  <div class="info">This is a fictional institution. No real
+  applications or personal information are collected.</div>`],
+
+"apply": ["How to Apply",`
+  <h2>Simulated enrollment process</h2>
+  <ol>
+    <li>Explore Brooklyn Heights Academy.</li>
+    <li>Attend a fictional information session.</li>
+    <li>Submit a simulated application.</li>
+    <li>Participate in the simulated enrollment process.</li>
+    <li>Complete fictional registration and orientation.</li>
+  </ol>
+  <div class="info">The application system will be introduced
+  during a future admissions role-play. Real applications
+  are not accepted.</div>`],
+
+"lottery": ["Enrollment Lottery",`
+  <h2>Enrollment opportunities</h2>
+  <p>Our fictional admissions process will model an enrollment
+  lottery when applications exceed available seats.</p>
+  <p>Lottery dates and simulated enrollment details will be
+  announced when the admissions storyline begins.</p>`],
+
+"open-house": ["Open House",`
+  <h2>Experience Brooklyn Heights Academy</h2>
+  <p>Our simulated open houses will allow prospective families
+  to meet faculty, explore classrooms and learn about academic
+  programs and student life.</p>
+  <div class="info">Upcoming open house dates: To be announced.</div>`],
+
+"faq": ["Frequently Asked Questions",`
+  ${[
+    ["What grades does BHA serve?","Grades 9 through 12."],
+    ["Is BHA a public charter school?","Yes, within our fictional school simulation."],
+    ["Does BHA charge tuition?","The fictional school is modeled as tuition-free."],
+    ["Are uniforms required?","Yes. Gray BHA shirts, navy school pants and footwear of the student's choice."],
+    ["Can I submit a real application?","No. Brooklyn Heights Academy is a fictional school."],
+    ["How can families monitor student grades?","The school simulation uses a separate faculty portal and planned family resources."]
+  ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}`],
+
+"student-life": ["Student Life",`
+  <h2>Find your place at BHA</h2>
+  <img src="${photos.life}" alt="Illustrative student community"
+  style="width:100%;max-height:340px;object-fit:cover">
+  <p>High school is about more than academics. Students build
+  friendships, discover their interests and contribute to
+  a supportive community.</p>
+  <a class="btn btn-dark" href="#clubs">Explore Clubs</a>
+  <a class="btn" href="#athletics">Explore Athletics</a>`],
+
+"clubs": ["Clubs & Activities",`
+  <h2>Explore your interests</h2>
+  <p>Potential student organizations include:</p>
+  <ul>
+    <li>Student Government</li>
+    <li>Creative Writing Club</li>
+    <li>Drama and Performing Arts</li>
+    <li>Art and Photography</li>
+    <li>Debate Club</li>
+    <li>Yearbook Committee</li>
+    <li>Community Service</li>
+    <li>STEM Club</li>
+  </ul>
+  <div class="info">Club schedules, faculty advisors and
+  registration will be established during the school year.</div>`],
+
+"athletics": ["BHA Athletics",`
+  <h2>Home of the Lions</h2>
+  <p>Our athletics program emphasizes teamwork, discipline,
+  sportsmanship and personal development.</p>
+  <h3>School Colors</h3>
+  <p>Navy blue, gold and cream.</p>
+  <h3>School Mascot</h3>
+  <p>The Brooklyn Heights Lions.</p>
+  <div class="info">Team rosters, tryouts and game schedules
+  will be added as the athletics program develops.</div>`],
+
+"support": ["Student Support Services",`
+  <h2>Every student deserves support</h2>
+  <div class="staff-grid">
+  ${staff("Ms. Gabriella Santos","Freshman Counselor","Freshman transition and academic guidance.")}
+  ${staff("Mr. David Coleman","School Counselor","Upper-grade academic and college planning.")}
+  ${staff("Ms. Renee Wallace","Social Worker","Social-emotional and family support.")}
+  ${staff("Dr. Lauren Hayes","School Psychologist","Student psychological services.")}
+  ${staff("Mrs. Alicia Grant","Special Education Coordinator","Individualized educational support.")}
+  ${staff("Ms. Patricia Green","School Nurse","School health services.")}
+  </div>`],
+
+"family-resources": ["Family Resources",`
+  <h2>Partnering with our families</h2>
+  <p>Families are essential partners in our school community.</p>
+  <div class="info">
+    Family Engagement Coordinator: Mrs. Monica James
+  </div>
+  <p><a class="readmore" href="#calendar">School Calendar →</a></p>
+  <p><a class="readmore" href="#uniform">Uniform Policy →</a></p>
+  <p><a class="readmore" href="#handbook">Student Handbook →</a></p>
+  <p><a class="readmore" href="#portals">School Portals →</a></p>`],
+
+"calendar": ["School Calendar",`
+  <h2>2027–2028 Academic Year</h2>
+  <table>
+    <tr><th>Event</th><th>Date</th></tr>
+    <tr><td>First Day of School</td><td>September 13, 2027</td></tr>
+    <tr><td>English 9 Syllabus Agreement Due</td><td>September 17, 2027</td></tr>
+    <tr><td>Family Curriculum Night</td><td>To be announced</td></tr>
+    <tr><td>Fall Progress Reports</td><td>To be announced</td></tr>
+    <tr><td>Parent-Teacher Conferences</td><td>To be announced</td></tr>
+  </table>
+  <p>Additional dates will be established throughout the simulation.</p>`],
+
+"uniform": ["Uniform Policy",`
+  <h2>Representing our school community</h2>
+  <div class="info">
+    <strong>Official BHA Uniform</strong>
+    <p>Gray school shirt with gold Brooklyn Heights Academy
+    lettering, navy school pants and footwear of student choice.</p>
+  </div>
+  <p>Students are expected to arrive prepared for learning
+  and follow schoolwide uniform expectations.</p>`],
+
+"handbook": ["Student Handbook",`
+  <h2>Schoolwide Expectations</h2>
+  ${[
+    ["Attendance","Arrive on time and attend all scheduled classes."],
+    ["Respect","Treat students, faculty and school property respectfully."],
+    ["Technology","Personal internet-enabled devices must be stored away unless authorized. School-issued Chromebooks are used as directed."],
+    ["Academic Integrity","Submit original work, credit sources and use assistance only when authorized."],
+    ["Student Support","Speak with teachers, counselors or school leadership when assistance is needed."]
+  ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}`],
+
+"portals": ["School Portals",`
+  <h2>Access your school resources</h2>
+  <div class="staff-grid">
+    <div class="staff-card">
+      <h3>Faculty Portal</h3>
+      <p>Attendance, gradebooks, classrooms, student submissions
+      and teacher resources.</p>
+      <a class="btn btn-dark" href="${facultyPortal}">
+        Open Faculty Portal →
+      </a>
+      <p><small>Simulation portal. Records are saved locally
+      in your browser; secure authentication is not yet enabled.</small></p>
+    </div>
+    <div class="staff-card">
+      <h3>Student Portal</h3>
+      <p>Assignments, grades and academic resources.</p>
+      <div class="info">Coming in a future update.</div>
+    </div>
+    <div class="staff-card">
+      <h3>Parent Portal</h3>
+      <p>Family access to academic progress and school updates.</p>
+      <div class="info">Coming in a future update.</div>
+    </div>
+  </div>`],
+
+"news": ["School News",`
+  <h2>Welcome Back, Lions!</h2>
+  <p class="news-date">September 13, 2027</p>
+  <p>Brooklyn Heights Academy welcomes our students and faculty
+  to the 2027–2028 academic year.</p>
+  <p>Freshman Academy students are meeting their teachers,
+  receiving course materials and establishing routines
+  for a successful high school experience.</p>
+  <div class="goldline"></div>
+  <h3>Meet Our English Department</h3>
+  <p>Our English faculty welcomes students to another year
+  of reading, writing, discussion and creative expression.</p>
+  <a class="readmore" href="#faculty">Meet our faculty →</a>`],
+
+"events": ["Upcoming Events",`
+  <h2>What's happening at BHA</h2>
+  <div class="info">Freshman orientation and classroom
+  community-building activities are underway.</div>
+  <p>Upcoming school events will be added as they are scheduled.</p>
+  <a class="btn btn-dark" href="#calendar">View School Calendar</a>`],
+
+"contact": ["Contact Brooklyn Heights Academy",`
+  <h2>Connect with our community</h2>
+  <p>Brooklyn, New York</p>
+  <h3>School Administration</h3>
+  <p>Dr. Camille Bennett, Principal<br>
+  Mr. Adrian Morales, Assistant Principal</p>
+  <h3>Family Engagement</h3>
+  <p>Mrs. Monica James, Family Engagement Coordinator</p>
+  <div class="info">This fictional school does not have a real
+  telephone number, mailing address or public email service.
+  All communication takes place within the simulation.</div>`],
+
+"careers": ["Careers at BHA",`
+  <h2>Make a meaningful difference</h2>
+  <p>Brooklyn Heights Academy values educators who are
+  committed to academic excellence, creativity and student growth.</p>
+  <h3>Career Opportunities</h3>
+  <div class="info">No fictional vacancies are currently posted.
+  Future hiring opportunities will be introduced through
+  our school simulation.</div>`]
+
+};
+
+function renderPage(){
+  const id=location.hash.slice(1)||"home";
+  const main=document.getElementById("main");
+
+  closeMenus();
+  document.getElementById("navigation").classList.remove("visible");
+
+  if(id==="home"){
+    main.innerHTML=home();
+    document.title="Brooklyn Heights Academy | Home";
+  }else if(pages[id]){
+    const [title,content]=pages[id];
+    const group=Object.entries(menus).find(
+      ([name,links])=>links.some(link=>link[1]===id)
+    );
+    const sidebar=group?`
+      <aside class="sidebar">
+        <h3>${group[0]}</h3>
+        ${group[1].map(([label,key])=>
+          `<a class="${key===id?"active":""}" href="#${key}">${label}</a>`
+        ).join("")}
+      </aside>`:"";
+
+    main.innerHTML=`
+      <div class="page-banner">
+        <div class="breadcrumb">
+          <a href="#home">Home</a> / ${group?group[0]+" / ":""}${title}
+        </div>
+        <h1>${title}</h1>
+      </div>
+      <section class="page">
+        <div class="page-layout">
+          ${sidebar}
+          <article>${content}</article>
+        </div>
+      </section>`;
+
+    document.title=title+" | Brooklyn Heights Academy";
+  }else{
+    main.innerHTML=home();
+  }
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",renderPage);
+renderPage();
+
+</script>
+</body>
+</html>
